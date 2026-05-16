@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package calculadora;
+
+service Calculadora {
+  rpc Somar (OperacaoRequest) returns (ResultadoResponse);
+  rpc Subtrair (OperacaoRequest) returns (ResultadoResponse);
+  rpc Multiplicar (OperacaoRequest) returns (ResultadoResponse);
+  rpc Dividir (OperacaoRequest) returns (ResultadoResponse);
+
+  rpc CalcularPotencia (PotenciaRequest) returns (ResultadoResponse);
+  rpc CalcularRaizQuadrada (RaizRequest) returns (ResultadoResponse);
+
+  rpc SomarStream (stream NumeroRequest) returns (ResultadoResponse);
+  rpc GerarTabuada (TabuadaRequest) returns (stream TabuadaResponse);
+  rpc CalcularMediaMovel (stream NumeroRequest) returns (stream ResultadoResponse);
+}
+
+message OperacaoRequest {
+  double numero1 = 1;
+  double numero2 = 2;
+}
+
+message PotenciaRequest {
+  double base = 1;
+  double expoente = 2;
+}
+
+message RaizRequest {
+  double numero = 1;
+}
+
+message NumeroRequest {
+  double numero = 1;
+}
+
+message TabuadaRequest {
+  int32 numero = 1;
+}
+
+message ResultadoResponse {
+  double resultado = 1;
+  string mensagem = 2;
+}
+
+message TabuadaResponse {
+  string linha = 1;
+}
